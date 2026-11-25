@@ -99,7 +99,6 @@ I am actively developing my knowledge in preparation for:
 
 Current study areas include networking, Windows security, Linux fundamentals, SIEM operations, log analysis, packet analysis, threat detection, vulnerability management, and incident response.
 
-<<<<<<< HEAD
 # **Portfolio Structure**
 
 SOC-Analyst-Portfolio/  
