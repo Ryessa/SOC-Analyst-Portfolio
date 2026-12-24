@@ -4,7 +4,7 @@
 
 # **Status**
 
-🟢Closed
+🟢Completed
 
 [https\://cyberdefenders.org/blueteam-ctf-challenges/psexec-hunt/](https://cyberdefenders.org/blueteam-ctf-challenges/psexec-hunt/)
 
