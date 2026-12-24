@@ -66,15 +66,19 @@ Relevant screenshots and artifacts were preserved throughout the investigation.
 
 **Figure 1: Email A - ‘Unpaid invoice – final notice’ (Reported by I. Haddad)**
 
-![Unpaid invoice – final notice](Screenshots/Email-A-Unpaid-invoice-final-notice.png)
+![Unpaid invoice – final notice](Screenshots/01-Email-A-Unpaid-invoice-final-notice.png)
 
 **Description:** Email from Aurora Billing 
 
 **Why It Matters:** This evidence displays several different links associated with Aurora Billing.
+<br>
+<br>
 
-**Sender / Domain Analysis**: The *From (display)* field contains Aurora Billing \<*billing@aurora-dates.example\>.* The *From (actual)* and *Reply-To* fields displays *billing@billing-aurora-dates.example –* two different email addresses. 
 
-**URL / Attachment Analysis**: The link text contains a subdomain linking to an invoice. The link target’s URL contains a subdomain linking to a login page. These two URLs are not legitimate. There were no attachments.
+
+<b>Sender / Domain Analysis</b>: The *From (display)* field contains Aurora Billing \<*billing@aurora-dates.example\>.* The *From (actual)* and *Reply-To* fields displays *billing@billing-aurora-dates.example –* two different email addresses. 
+
+<b>URL / Attachment Analysis</b>: The link text contains a subdomain linking to an invoice. The link target’s URL contains a subdomain linking to a login page. These two URLs are not legitimate. There were no attachments.
 
 **Indicators Identified:** 
 
@@ -88,12 +92,13 @@ Relevant screenshots and artifacts were preserved throughout the investigation.
 <br>
 **Figure 2: Email B — 'Chamber of Commerce newsletter' (Reported by O. Nasser)**  
 
-**![Chamber of Commerce newsletter][Projects/Screenshots/02-Email-B-Chamber-of-Commerce-newsletter.png]**
+**![Chamber of Commerce newsletter](Screenshots/02-Email-B-Chamber-of-Commerce-newsletter.png)**
 
 **Description:** Email from Riyadh Trade Weekly
 
 **Why It Matters:** This evidence displays the email address and URL link for Riyadh Trade Weekly.
 
+<br>
 **Sender / Domain Analysis:** The *From (display)*, *From (actual),* and *Reply-To* field is from Riyadh Trade Weekly *\<news@trade-weekly.example\>*. 
 
 **URL / Attachment Analysis:** The *Link Text* and the *Link Targe*t have the same URL: *https\://trade-weekly.example/issue-42*. There were no attachments.
