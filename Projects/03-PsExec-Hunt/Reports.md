@@ -298,6 +298,8 @@ Conduct a more detailed examination of post-authentication SMB traffic, administ
 
 **Why It Matters:** Provides an overview of the captured network traffic and assists in identifying protocols relevant to the investigation.
 
+
+
 ## **Figure 2 — SMB Negotiation Activity**
 
 ![SMB Negotiation Activity](Screenshots/2_SMB.png)   
@@ -305,6 +307,8 @@ Conduct a more detailed examination of post-authentication SMB traffic, administ
 **Description:** Wireshark packet capture displaying SMB negotiation activity between the source and destination systems.
 
 **Why It Matters:** Establishes the communication between the two systems and provides context for investigating subsequent authentication activity.
+
+
 
 ## **Figure 3 — Event Correlation**
 
@@ -318,6 +322,8 @@ Conduct a more detailed examination of post-authentication SMB traffic, administ
 
 **Why It Matters:** Correlates SMB session establishment with NTLM authentication activity and supports the investigation of potential lateral movement.
 
+
+
 ## **Figure 4 — Post-Authentication Activity**
 
 ![][image5]
@@ -327,6 +333,8 @@ Conduct a more detailed examination of post-authentication SMB traffic, administ
 ![][image6]
 
 **Description:** Wireshark packet capture displaying SMB2 requests and responses following the authentication exchange.
+
+
 
 **Why It Matters:** Provides evidence for investigating subsequent network resource access and determining whether the activity involved unauthorized remote operations.
 
