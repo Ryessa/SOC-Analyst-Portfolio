@@ -24,6 +24,9 @@ The findings were provisionally mapped to MITRE ATT\&CK technique T1021.002 \- S
 
 An alert from the Intrusion Detection System (IDS) flagged suspicious lateral movement activity involving PsExec. This indicates potential unauthorized access and movement across the network.
 
+
+
+
 **INVESTIGATION OBJECTIVES**
 
 The objective of this investigation is to determine:
@@ -40,6 +43,8 @@ The objective of this investigation is to determine:
 
 • The sequence of relevant network events
 
+
+
 **LAB ENVIRONMENT**
 
 **Evidence Source:** Network Capture / PCAP \- **psexec-hunt.pcapng**
@@ -48,11 +53,14 @@ The objective of this investigation is to determine:
 
 **Environment:** Controlled Cybersecurity Lab
 
+
 **TOOLS USED**
 
 **Wireshark**
 
 **Purpose:** Used to inspect captured network traffic, analyze protocols, identify communicating systems, and examine packet-level evidence.
+
+
 
 **EVIDENCE COLLECTED**
 
@@ -69,6 +77,7 @@ The following evidence was reviewed during the investigation:
 • Relevant packet contents
 
 Relevant screenshots and artifacts were preserved throughout the investigation.
+
 
 # **Investigation**
 
@@ -88,6 +97,7 @@ Relevant screenshots and artifacts were preserved throughout the investigation.
 
 **Analyst Assessment:** The observed SMB negotiation established the communication pattern selected for further investigation into potential lateral movement.
 
+
 ## **2 — Source and Destination Analysis**
 
 **Source:** 10.0.0.130
@@ -99,6 +109,7 @@ Relevant screenshots and artifacts were preserved throughout the investigation.
 **Port:** 445
 
 **Analyst Assessment**: Network traffic between 10.0.0.130 and 10.0.0.133 was observed over TCP port 445 using SMB2. This communication warranted further examination because SMB can facilitate remote authentication, network share access, and lateral movement within Windows environments.
+
 
 ## **3 — Protocol Analysis**
 
@@ -128,6 +139,7 @@ The STATUS\_MORE\_PROCESSING\_REQUIRED response observed in packet 131 represent
 
 ## 
 
+
 ## **4 — Suspicious Network Activity**
 
 **Observed Activity:**
@@ -150,6 +162,8 @@ The STATUS\_MORE\_PROCESSING\_REQUIRED response observed in packet 131 represent
 
 **Analyst Assessment:** The source system, 10.0.0.130, initiated SMB2 communication with 10.0.0.133 over TCP port 445\. The associated NTLM authentication activity, combined with the IDS alert, warranted further investigation into potential lateral movement.
 
+
+
 ## **5 — Host / System Correlation**
 
 | System | IP Address | Role | Relevant Activity |
@@ -158,6 +172,7 @@ The STATUS\_MORE\_PROCESSING\_REQUIRED response observed in packet 131 represent
 | SALES-PC (pending verification) | 10.0.0.133 | Destination system / SMB server | Received SMB connection and authentication requests |
 
 **Analyst Assessment:** Network traffic analysis identified 10.0.0.130 as the source system initiating SMB communication with 10.0.0.133 over TCP port 445\. The source system initiated NTLM authentication using the ssales account. The correlation between SMB negotiation and NTLM authentication warranted further investigation into potential lateral movement within the network.
+
 
 ## **6 — Network Event Timeline**
 
@@ -169,6 +184,7 @@ The STATUS\_MORE\_PROCESSING\_REQUIRED response observed in packet 131 represent
 | 133 | 07:42:08 | 10.0.0.133 | 10.0.0.130 | Session Setup Response |
 
 **Timeline Assessment:** The client, originating from **10.0.0.130,** sent a Negotiate Protocol Request to **10.0.0.133** on port 445**.**
+
 
 **7 — Indicators Identified**
 
@@ -183,9 +199,11 @@ The STATUS\_MORE\_PROCESSING\_REQUIRED response observed in packet 131 represent
 | Network Artifact | NTLMSSP\_AUTH | Authentication message observed in packet 132 |
 | Network Artifact | NTLMSSP\_CHALLENGE | Authentication challenge observed in packet 131 |
 
+
 #  **Investigation Indicators**
 
 The investigation identified SMB2 communication over TCP port 445 between 10.0.0.130 and 10.0.0.133. Further examination revealed NTLM authentication activity involving the ssales account. The correlation of these indicators warranted further investigation into potential unauthorized access and lateral movement within the network.
+
 
 **MITRE ATT\&CK Mapping**
 
@@ -194,6 +212,7 @@ The investigation identified SMB2 communication over TCP port 445 between 10.0.0
 | [Lateral Movement](https://attack.mitre.org/tactics/TA0008)  | SMB/Windows Admin Shares | [T1021.002](https://attack.mitre.org/techniques/T1021/002/)  | SMB2 communication over TCP port 445 and NTLM authentication involving the ssales account between 10.0.0.130 and 10.0.0.133. Technique mapping remains provisional. |
 
 **Mapping Explanation:** The observed SMB2 communication and NTLM authentication activity are consistent with potential lateral movement using remote services. The source system, 10.0.0.130, initiated authentication with 10.0.0.133 over TCP port 445 using the ssales account. This activity is consistent with MITRE ATT\&CK technique T1021.002, although administrative share access and unauthorized activity require further validation. 
+
 
 # **Findings**
 
@@ -204,7 +223,9 @@ The investigation identified the following:
 3. Packets 130 \- 133 revealed an NTLM challenge-response authentication exchange between the source and destination systems.  
 4. The NTLM authentication request in packet 132 identified the ssales account as the account used during the authentication attempt.
 
+
 **Key Correlation:** The correlation between SMB negotiation, NTLM authentication, and the identified user account indicates potential lateral movement between the two systems. The observed activity warrants further investigation into unauthorized account usage and remote service execution.
+
 
 # **Analyst Conclusion**
 
@@ -218,6 +239,7 @@ If this event occurred in a production environment, the incident would warrant e
 
 This investigation was conducted in a controlled lab environment for cybersecurity training and analysis.
 
+
 **Incident Classification**
 
 | Category | Assessment |
@@ -228,6 +250,7 @@ This investigation was conducted in a controlled lab environment for cybersecuri
 | MITRE ATT\&CK | T1021.002 \- SMB/Windows Admin Shares (provisional) |
 | Credential compromise | Unconfirmed |
 | PsExec execution | Unconfirmed |
+
 
 # **Remediation Recommendations**
 
@@ -244,9 +267,11 @@ If comparable activity occurred in a production environment, recommended actions
 * Isolate affected systems if malicious activity is confirmed or the assessed risk warrants containment.  
 * Escalate the incident according to established incident response procedures.
 
+
 # **Lessons Learned**
 
 This investigation strengthened my understanding of SMB communication, NTLM authentication and how legitimate Windows services can be leveraged for lateral movement. It also reinforced the importance of examining packet-level evidence before classifying network activity as malicious.
+
 
 **Skills Developed:**
 
@@ -262,11 +287,12 @@ If I repeated this investigation, I would:
 
 Conduct a more detailed examination of post-authentication SMB traffic, administrative share access, and remote service activity. I would also incorporate endpoint logs, if available, to corroborate network findings and determine whether PsExec was successfully executed.
 
+
 # **Screenshots and Evidence**
 
 ## **Figure 1 — Wireshark Protocol Hierarchy Statistics**
 
-![][image1]
+![Wireshark Protocol Hierarchy Statistics](Screenshots/1_Hierarchy.png)
 
 **Description:** Wireshark Protocol Hierarchy Statistics displaying the distribution of network protocols identified within the packet capture.
 
@@ -274,7 +300,7 @@ Conduct a more detailed examination of post-authentication SMB traffic, administ
 
 ## **Figure 2 — SMB Negotiation Activity**
 
-![][image2]    
+![SMB Negotiation Activity](Screenshots/2_SMB.png)   
 
 **Description:** Wireshark packet capture displaying SMB negotiation activity between the source and destination systems.
 
