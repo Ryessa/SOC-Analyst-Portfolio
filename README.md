@@ -43,7 +43,7 @@ An authentication-focused investigation examining unusual login activity and the
 
 ## [**2\. Two Emails, One Verdict Each**](Projects/02-Two-Emails-One-Verdict-Each/Reports.md)
 
-**Status:** 🟢 Pending
+**Status:** 🟢Completed
 
 An investigation centered on suspicious activity involving a single user account and multiple attack patterns. The project focuses on correlating security events and distinguishing separate attack behaviors affecting the same identity.
 
@@ -51,7 +51,7 @@ An investigation centered on suspicious activity involving a single user account
 
 ## [**3\. PsExec Hunt**](Projects/03-PsExec-Hunt/Reports.md)
 
-**Status:** 🟡 Pending
+**Status:** 🟢Completed
 
 A phishing investigation examining how a suspicious message or related activity can be analyzed from a SOC perspective. The investigation focuses on identifying indicators, reconstructing events, and determining the potential impact of the incident.
 
