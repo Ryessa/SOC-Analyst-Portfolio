@@ -127,11 +127,11 @@ The two emails were compared across sender information, URL consistency, attachm
 
 **VERDICT SUMMARY**
 
-**Verdict: Malicious / Suspicious / Benign**
+*Verdict: Malicious / Suspicious / Benign*
 
-	**Email A \-** Suspicious 
+	Email A - Suspicious 
 
-	**Email B \-** Benign
+	Email B - Benign
 <br>
 # **Investigation Indicators**
 
