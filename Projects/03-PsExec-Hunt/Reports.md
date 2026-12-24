@@ -312,11 +312,11 @@ Conduct a more detailed examination of post-authentication SMB traffic, administ
 
 ## **Figure 3 — Event Correlation**
 
-![][image3]
+![Event Correlation](Screenshots/3_NTLM.png)
 
 ## **Figure 3a — NTLM Authentication Traffic** 
 
-![][image4]
+![NTLM Authentication Traffic](Screenshots/3a_NTLM%20Authentication%20Traffic.png)
 
 **Description:** Detailed examination of NTLM authentication traffic associated with SMB session establishment.
 
@@ -326,17 +326,17 @@ Conduct a more detailed examination of post-authentication SMB traffic, administ
 
 ## **Figure 4 — Post-Authentication Activity**
 
-![][image5]
+![Post-Authentication Activity](Screenshots/4_Session.png)
 
 ## **Figure 4a — NTLM Authentication Challenge**
-
-![][image6]
+![NTLM Authentication Challenge](Screenshots/4a_Detailed_Post-Authentication_Activity.png)
 
 **Description:** Wireshark packet capture displaying SMB2 requests and responses following the authentication exchange.
 
-
-
 **Why It Matters:** Provides evidence for investigating subsequent network resource access and determining whether the activity involved unauthorized remote operations.
+
+
+
 
 **Final Assessment**
 
