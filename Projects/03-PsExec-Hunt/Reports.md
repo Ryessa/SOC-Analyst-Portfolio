@@ -8,7 +8,7 @@
 
 [https\://cyberdefenders.org/blueteam-ctf-challenges/psexec-hunt/](https://cyberdefenders.org/blueteam-ctf-challenges/psexec-hunt/)
 
-# **Executive Summary**
+# **<h3>Executive Summary</h3>**
 
 On October 11, 2023, at approximately 07:42:08, SMB communication was observed between 10.0.0.130 and 10.0.0.133. The activity was investigated following an Intrusion Detection System (IDS) alert identifying suspected PsExec-related lateral movement.
 
@@ -27,7 +27,7 @@ An alert from the Intrusion Detection System (IDS) flagged suspicious lateral mo
 
 
 
-**INVESTIGATION OBJECTIVES**
+**<h3>INVESTIGATION OBJECTIVES</h3>**
 
 The objective of this investigation is to determine:
 
